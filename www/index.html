@@ -1,0 +1,2244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>احـــمـــد بـلـوك • AHMED BLOCK</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; touch-action: none; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #2b2b2b;
+      color: #ffffff;
+      font-family: Tahoma, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 14px 12px;
+    }
+
+    .topSection {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .brandTopBanner {
+      width: 100%;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 900;
+      color: #fbbf24;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      padding: 2px 0;
+    }
+
+    .brandTopBanner .enPart {
+      font-family: Arial, Helvetica, sans-serif;
+      letter-spacing: 2px;
+      color: #fde68a;
+    }
+
+    .lobbyBar {
+      width: 100%;
+      background: linear-gradient(90deg, rgba(30, 58, 138, 0.55), rgba(88, 28, 135, 0.55));
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 10px;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 800;
+      color: #f8fafc;
+      gap: 6px;
+    }
+
+    .lobbyIsland {
+      color: #fde047;
+      font-weight: 900;
+    }
+
+    .shopMiniBtn {
+      font-size: 11px;
+      font-weight: 900;
+      color: #111827;
+      background: #fbbf24;
+      border: none;
+      border-radius: 999px;
+      padding: 2px 10px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .topRow {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      color: #f3f4f6;
+      gap: 5px;
+    }
+
+    .goldPill {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fde047;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .trophyGroup {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: #fbbf24;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .stagePill {
+      background: #3a3a3a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 4px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #e5e7eb;
+      white-space: nowrap;
+    }
+
+    .gearBtn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #3d3d3d;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e5e7eb;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    #mainScore {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.05;
+      color: #ffffff;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    .progressWrap {
+      width: 84%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 2px;
+      direction: ltr;
+    }
+
+    .progressTrack {
+      flex: 1;
+      height: 10px;
+      background: #1f1f1f;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #progressFill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8b5cf6, #a855f7);
+      border-radius: 999px;
+      transition: width 0.2s ease-out;
+    }
+
+    .goalBadge {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #e5e7eb;
+    }
+
+    .goalGem {
+      width: 18px;
+      height: 22px;
+      background: #7c3aed;
+      border: 2px solid #c4b5fd;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    #boardBox {
+      direction: ltr;
+      width: min(89vw, 372px);
+      aspect-ratio: 1 / 1;
+      background: #1e1e1e;
+      border: 2px solid #464646;
+      border-radius: 6px;
+      padding: 3px;
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      gap: 2px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .cell {
+      border-radius: 2px;
+      background: #2f2f2f;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cell.filled::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-top: 5px solid rgba(255, 255, 255, 0.42);
+      border-left: 5px solid rgba(255, 255, 255, 0.24);
+      border-right: 5px solid rgba(0, 0, 0, 0.34);
+      border-bottom: 5px solid rgba(0, 0, 0, 0.46);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cell.filled::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      background: inherit;
+      filter: brightness(1.06);
+      box-shadow:
+        inset 1px 1px 0 rgba(255, 255, 255, 0.25),
+        inset -1px -1px 0 rgba(0, 0, 0, 0.25);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .cellIcon {
+      position: relative;
+      z-index: 2;
+      font-size: 16px;
+      line-height: 1;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.65);
+      pointer-events: none;
+    }
+
+    .cellBlockName {
+      position: relative;
+      z-index: 2;
+      font-size: 7.5px;
+      font-weight: 900;
+      color: #ffffff;
+      background: rgba(0, 0, 0, 0.52);
+      padding: 1px 3px;
+      border-radius: 3px;
+      line-height: 1.1;
+      max-width: 94%;
+      white-space: nowrap;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .cell.ghostValid {
+      outline: 2px solid rgba(255, 255, 255, 0.85);
+      filter: brightness(1.15);
+    }
+
+    .cell.ghostInvalid {
+      outline: 2px solid rgba(248, 113, 113, 0.85);
+    }
+
+    .bottomSection {
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .toolRow {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6px;
+    }
+
+    .toolBtn {
+      background: #3a3a3a;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 5px 12px;
+      color: #f3f4f6;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .holdBox {
+      direction: ltr;
+      width: 70px;
+      height: 70px;
+      background: #232323;
+      border: 1.5px solid #474747;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .piecesRow {
+      direction: ltr;
+      width: 100%;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      gap: 8px;
+    }
+
+    .slot {
+      flex: 1;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+    }
+
+    .slot.empty {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .miniGrid {
+      direction: ltr;
+      display: grid;
+      gap: 2px;
+    }
+
+    .miniBlock, .dragBlock {
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .miniBlock::before, .dragBlock::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-top: 3px solid rgba(255, 255, 255, 0.42);
+      border-left: 3px solid rgba(255, 255, 255, 0.24);
+      border-right: 3px solid rgba(0, 0, 0, 0.34);
+      border-bottom: 3px solid rgba(0, 0, 0, 0.46);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .dragBlock::before {
+      border-top-width: 5px;
+      border-left-width: 5px;
+      border-right-width: 5px;
+      border-bottom-width: 5px;
+    }
+
+    .miniBlock .cellIcon {
+      font-size: 10px;
+    }
+
+    .dragBlock .cellIcon {
+      font-size: 18px;
+    }
+
+    .brandFooter {
+      direction: ltr;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      color: #fbbf24;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+      margin-top: 1px;
+    }
+
+    #dragLayer {
+      direction: ltr;
+      position: fixed;
+      left: 0;
+      top: 0;
+      pointer-events: none;
+      z-index: 60;
+      display: none;
+      transform: translate3d(-9999px, -9999px, 0);
+      will-change: transform;
+    }
+
+    .dragGrid {
+      direction: ltr;
+      display: grid;
+      gap: 2px;
+      transform: translate(-50%, -75%);
+    }
+
+    #introSplash {
+      position: fixed;
+      inset: 0;
+      background-color: #1a102e;
+      background-image: radial-gradient(circle at center, #5b21b6 0%, #241442 55%, #110b1f 100%);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    #introSplash.hiddenSplash {
+      display: none;
+    }
+
+    #introGrowText {
+      display: inline-block;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.5;
+      color: #fde047;
+      background-color: #120c21;
+      border: 2px solid #facc15;
+      border-radius: 18px;
+      padding: 16px 22px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75);
+      max-width: 92vw;
+      transform-origin: center center;
+    }
+
+    #authOverlay, #blockShopOverlay, #adminOverlay {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #342958 0%, #1d1d24 72%, #141418 100%);
+      z-index: 100;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      text-align: center;
+      overflow-y: auto;
+    }
+
+    #authOverlay.active, #blockShopOverlay.active, #adminOverlay.active {
+      display: flex;
+      animation: authFadeIn 0.25s ease-out;
+    }
+
+    @keyframes authFadeIn {
+      from { opacity: 0; transform: scale(0.96); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .heroBanner {
+      width: 100%;
+      max-width: 395px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      border-radius: 22px;
+      padding: 20px 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    .heroLogoText {
+      font-size: 21px;
+      font-weight: 900;
+      line-height: 1.45;
+      color: #fbbf24;
+      text-shadow: 0 4px 14px rgba(251, 191, 36, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .subHeading {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f3f4f6;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .choiceRow {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .formBox {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      text-align: right;
+    }
+
+    .fieldLabel {
+      font-size: 13px;
+      font-weight: 800;
+      color: #e5e7eb;
+    }
+
+    .authInput {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      background: #18181f;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+      touch-action: auto;
+    }
+
+    .authInput:focus {
+      border-color: #a855f7;
+    }
+
+    .primaryBtn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, #8b5cf6, #a855f7);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(139, 92, 246, 0.35);
+    }
+
+    .confirmGoldBtn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, #eab308, #f59e0b);
+      color: #111827;
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .outlineBtn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(251, 191, 36, 0.65);
+      background: rgba(251, 191, 36, 0.1);
+      color: #fde68a;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .confirmBox {
+      background: rgba(251, 191, 36, 0.12);
+      border: 1.5px solid #fbbf24;
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .confirmText {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fef08a;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .confirmRow {
+      display: flex;
+      gap: 8px;
+    }
+
+    .ghostBackBtn {
+      width: 100%;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: transparent;
+      color: #cbd5e1;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+
+    .errorMsg {
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(248, 113, 113, 0.65);
+      color: #fecaca;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.5;
+      text-align: center;
+      margin-top: 6px;
+    }
+
+    .okMsg {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.65);
+      color: #bbf7d0;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 1.5;
+      text-align: center;
+      margin-top: 6px;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    #islandTransition {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, #1d4ed8 0%, #0f172a 68%, #090d16 100%);
+      z-index: 90;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    #islandTransition.active {
+      display: flex;
+      animation: fadeIslandIn 0.35s ease-out;
+    }
+
+    @keyframes fadeIslandIn {
+      from { opacity: 0; transform: scale(1.04); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .transTitle {
+      font-size: 21px;
+      font-weight: 900;
+      color: #fbbf24;
+      margin-bottom: 6px;
+    }
+
+    .transSub {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .islandStage {
+      width: 100%;
+      max-width: 380px;
+      height: 170px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 10px;
+      margin-bottom: 20px;
+    }
+
+    .islandCard {
+      width: 112px;
+      padding: 12px 8px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1.5px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      z-index: 2;
+    }
+
+    .islandCard.target {
+      border-color: #fbbf24;
+      box-shadow: 0 0 22px rgba(251, 191, 36, 0.35);
+    }
+
+    .islandIcon {
+      font-size: 36px;
+      line-height: 1.2;
+    }
+
+    .islandName {
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 4px;
+    }
+
+    .islandNum {
+      font-size: 11px;
+      color: #93c5fd;
+      margin-top: 2px;
+    }
+
+    .routeLine {
+      position: absolute;
+      left: 96px;
+      right: 96px;
+      top: 50%;
+      height: 4px;
+      border-top: 3px dashed rgba(251, 191, 36, 0.65);
+      transform: translateY(-50%);
+      z-index: 1;
+    }
+
+    .voyager {
+      position: absolute;
+      left: 92px;
+      top: calc(50% - 24px);
+      font-size: 28px;
+      z-index: 3;
+      animation: sailToIsland 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes sailToIsland {
+      0% { left: 92px; transform: translateY(0) scale(1); }
+      50% { transform: translateY(-14px) scale(1.15); }
+      100% { left: calc(100% - 124px); transform: translateY(0) scale(1); }
+    }
+
+    .transBtn {
+      padding: 11px 28px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(90deg, #8b5cf6, #a855f7);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    #modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 80;
+    }
+
+    .modalCard {
+      width: 100%;
+      max-width: 350px;
+      background: #2f2f2f;
+      border: 1.5px solid #525252;
+      border-radius: 14px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .modalCard h2 { margin: 0 0 8px; font-size: 22px; color: #fbbf24; }
+    .modalCard p { margin: 0 0 16px; font-size: 14px; color: #e5e7eb; line-height: 1.6; white-space: pre-line; }
+
+    .modalBtn {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      border: none;
+      background: #8b5cf6;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+
+    .modalSecondaryBtn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #6b7280;
+      background: #3f3f46;
+      color: #f3f4f6;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topSection">
+    <div class="brandTopBanner">احـــمـــد بـلـوك • <span class="enPart">AHMED BLOCK</span></div>
+
+    <div class="lobbyBar">
+      <span>اللوبي: <span id="lobbyIslandText" class="lobbyIsland">🏝️ جزيرة الرمال #1</span></span>
+      <button id="openShopBtn" class="shopMiniBtn" type="button">🏷️ اسم على البلوك</button>
+    </div>
+
+    <div class="topRow">
+      <div class="goldPill">🪙 <span id="goldBalance">0</span></div>
+      <div class="trophyGroup">🏆 <span id="totalScore">0</span></div>
+      <div id="playerBadge" class="playerTag">احمد</div>
+      <div id="stageBadge" class="stagePill">المرحلة 1 / 1568</div>
+      <button id="levelJumpBtn" class="gearBtn" type="button" title="الحساب والمرحلة">⚙</button>
+    </div>
+
+    <div id="mainScore">0</div>
+
+    <div class="progressWrap">
+      <div class="progressTrack">
+        <div id="progressFill"></div>
+      </div>
+      <div class="goalBadge">
+        <span id="stageGoalText">1000</span>
+        <span class="goalGem"></span>
+      </div>
+    </div>
+  </div>
+
+  <div id="boardBox"></div>
+
+  <div class="bottomSection">
+    <div class="toolRow">
+      <button id="refreshBtn" class="toolBtn" type="button">🎲 <span id="refreshCount">3</span></button>
+      <div id="holdSlot" class="holdBox" title="تثبيت / تبديل قطعة"></div>
+    </div>
+
+    <div class="piecesRow">
+      <div class="slot" data-slot="0"></div>
+      <div class="slot" data-slot="1"></div>
+      <div class="slot" data-slot="2"></div>
+    </div>
+
+    <div class="brandFooter">AHMED BLOCK</div>
+  </div>
+
+  <div id="dragLayer"><div id="dragGrid" class="dragGrid"></div></div>
+
+  <!-- شاشة الدخول في منتصف الشاشة لمدة 10 ثواني -->
+  <div id="introSplash">
+    <div id="introGrowText">مرحباً بك في احـــمـــد بـلـوك</div>
+  </div>
+
+  <!-- متجر الأسماء المخصصة على البلوك (70,000 جولد + زر تأكيد الشراء) -->
+  <div id="blockShopOverlay">
+    <div class="heroBanner">
+      <div class="heroLogoText">متجر الأسماء على البلوك</div>
+      <div class="subHeading">
+        رصيد الجولد الحالي: 🪙 <span id="shopGoldText">0</span><br>
+        الاسم المخصص الحالي على البلوك: <strong id="currentCustomNameText">لا يوجد</strong>
+      </div>
+
+      <div class="formBox">
+        <label class="fieldLabel" for="customBlockNameInput">اكتب اسمك المخصص ليظهر على البلوك (70,000 جولد)</label>
+        <input id="customBlockNameInput" class="authInput" type="text" maxlength="16" placeholder="مثال: حسين" autocomplete="off" />
+        <button id="requestBuyNameBtn" class="primaryBtn" type="button">وضع اسم على البلوك (70,000 جولد)</button>
+      </div>
+
+      <div id="confirmPurchaseBox" class="confirmBox" style="display: none;">
+        <div id="confirmPurchaseText" class="confirmText"></div>
+        <div class="confirmRow">
+          <button id="confirmBuyYesBtn" class="confirmGoldBtn" type="button">تأكيد الشراء</button>
+          <button id="confirmBuyNoBtn" class="ghostBackBtn" type="button" style="margin-top: 0;">إلغاء</button>
+        </div>
+      </div>
+
+      <div id="shopError" class="errorMsg" style="display: none;"></div>
+      <div id="shopSuccess" class="okMsg" style="display: none;"></div>
+      <button id="closeShopBtn" class="ghostBackBtn" type="button">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- لوحة شحن الجولد الخاصة بحساب احمد فقط -->
+  <div id="adminOverlay">
+    <div class="heroBanner">
+      <div class="heroLogoText">شحن الجولد (احمد)</div>
+      <div class="formBox">
+        <div class="subHeading">إضافة جولد للحسابات</div>
+
+        <label class="fieldLabel" for="adminTargetUser">اسم الحساب المستهدف</label>
+        <input id="adminTargetUser" class="authInput" type="text" maxlength="24" placeholder="مثال: احمد" autocomplete="off" />
+
+        <label class="fieldLabel" for="adminGoldAmount">كمية الجولد المراد إضافتها</label>
+        <input id="adminGoldAmount" class="authInput" type="number" min="1" max="10000000" placeholder="مثال: 70000" />
+
+        <button id="adminCreditBtn" class="confirmGoldBtn" type="button">إضافة الجولد فوراً للحساب</button>
+
+        <div id="adminFeedback" class="okMsg" style="display: none;"></div>
+        <div id="adminErr" class="errorMsg" style="display: none;"></div>
+      </div>
+
+      <button id="closeAdminBtn" class="ghostBackBtn" type="button">إغلاق</button>
+    </div>
+  </div>
+
+  <!-- شاشة الحسابات -->
+  <div id="authOverlay">
+    <div class="heroBanner">
+      <div class="heroLogoText">مرحباً بك في احـــمـــد بـلـوك</div>
+
+      <div id="choiceView" class="choiceRow">
+        <button id="openRegisterBtn" class="primaryBtn" type="button">أنشأ حساب جديد</button>
+        <button id="openLoginBtn" class="outlineBtn" type="button">تسجيل الدخول</button>
+      </div>
+
+      <div id="registerView" class="formBox" style="display: none;">
+        <div class="subHeading">أنشأ حساب جديد في احـــمـــد بـلـوك</div>
+        <label class="fieldLabel" for="regUsername">ادخل اسم المستخدم</label>
+        <input id="regUsername" class="authInput" type="text" maxlength="24" placeholder="ادخل اسم المستخدم" autocomplete="off" />
+
+        <label class="fieldLabel" for="regPassword">كلمة المرور</label>
+        <input id="regPassword" class="authInput" type="password" maxlength="32" placeholder="كلمة المرور" autocomplete="new-password" />
+
+        <label class="fieldLabel" for="regPasswordRepeat">تكرار كلمة المرور</label>
+        <input id="regPasswordRepeat" class="authInput" type="password" maxlength="32" placeholder="تكرار كلمة المرور" autocomplete="new-password" />
+
+        <button id="submitRegisterBtn" class="primaryBtn" type="button">إنشاء الحساب وحفظ التقدم</button>
+        <button id="backFromRegBtn" class="ghostBackBtn" type="button">رجوع</button>
+        <div id="regError" class="errorMsg" style="display: none;"></div>
+      </div>
+
+      <div id="loginView" class="formBox" style="display: none;">
+        <div class="subHeading">مرحبا بك مجددا في احـــمـــد بــلوك</div>
+        <label class="fieldLabel" for="loginUsername">اسم المستخدم :</label>
+        <input id="loginUsername" class="authInput" type="text" maxlength="24" placeholder="اسم المستخدم" autocomplete="username" />
+
+        <label class="fieldLabel" for="loginPassword">كلمة المرور :</label>
+        <input id="loginPassword" class="authInput" type="password" maxlength="32" placeholder="كلمة المرور" autocomplete="current-password" />
+
+        <button id="submitLoginBtn" class="primaryBtn" type="button">دخول واسترجاع التقدم</button>
+        <button id="backFromLoginBtn" class="ghostBackBtn" type="button">رجوع</button>
+
+        <div id="notFoundBox" style="display: none;">
+          <div class="errorMsg">هذا الحساب ليس موجود هل تريد أنشأ حساب جديد</div>
+          <button id="goCreateFromNotFoundBtn" class="outlineBtn" type="button" style="margin-top: 8px;">أنشأ حساب جديد</button>
+        </div>
+        <div id="loginError" class="errorMsg" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="islandTransition">
+    <div id="transTitle" class="transTitle">انتقال إلى جزيرة جديدة</div>
+    <div id="transSub" class="transSub"></div>
+
+    <div class="islandStage">
+      <div class="islandCard">
+        <div id="fromIslandIcon" class="islandIcon">🏝️</div>
+        <div id="fromIslandName" class="islandName">الجزيرة 1</div>
+        <div id="fromIslandNum" class="islandNum">مرحلة 1</div>
+      </div>
+
+      <div class="routeLine"></div>
+      <div id="voyagerIcon" class="voyager">⛵</div>
+
+      <div class="islandCard target">
+        <div id="toIslandIcon" class="islandIcon">🌋</div>
+        <div id="toIslandName" class="islandName">الجزيرة 2</div>
+        <div id="toIslandNum" class="islandNum">مرحلة 2</div>
+      </div>
+    </div>
+
+    <button id="transContinueBtn" class="transBtn" type="button">بدء المرحلة</button>
+  </div>
+
+  <div id="modal">
+    <div class="modalCard">
+      <h2 id="modalTitle">AHMED BLOCK</h2>
+      <p id="modalText"></p>
+      <button id="modalBtn" class="modalBtn" type="button">متابعة</button>
+      <button id="modalSecondaryBtn" class="modalSecondaryBtn" type="button" style="display: none;">تبديل الحساب / خروج</button>
+    </div>
+  </div>
+
+  <script>
+    const SIZE = 8;
+    const MAX_STAGE = 1568;
+    const STAGE_10_ONWARD = 10;
+    const CUSTOM_BLOCK_NAME_PRICE = 70000;
+    const OWNER_USERNAME = "احمد";
+    const ACCOUNTS_KEYS = ["ahmed_block_accounts_v3", "ahmed_block_accounts_v2", "ahmed_block_accounts_v1"];
+    const ACTIVE_USER_KEYS = ["ahmed_block_active_user_v3", "ahmed_block_active_user_v2", "ahmed_block_active_user_v1"];
+    const BACKUP_PREFIX = "AHMED_BLOCK_CLOUD_V3:";
+    const COOKIE_KEY = "ahmed_block_state_v3";
+
+    const PRODUCE_ICONS = ["🍎", "🍌", "🍉", "🍇", "🍓", "🍊", "🥦", "🥕", "🌽", "🍅", "🥑", "🍋"];
+
+    const ISLANDS = [
+      { name: "جزيرة الرمال", icon: "🏝️", vehicle: "⛵" },
+      { name: "جزيرة البركان", icon: "🌋", vehicle: "🚤" },
+      { name: "جزيرة الغابة", icon: "🌴", vehicle: "🛶" },
+      { name: "جزيرة الكريستال", icon: "💎", vehicle: "🛥️" },
+      { name: "جزيرة الثلج", icon: "🏔️", vehicle: "🚢" },
+      { name: "جزيرة الغيوم", icon: "⛅", vehicle: "✈️" }
+    ];
+
+    const PALETTE = [
+      "#d93829",
+      "#eab308",
+      "#22b548",
+      "#1d9bf0",
+      "#2563eb",
+      "#9b4de3",
+      "#ea6a18"
+    ];
+
+    const SHAPES = [
+      [[1, 1]],
+      [[1], [1]],
+      [[1, 1, 1]],
+      [[1], [1], [1]],
+      [[1, 1, 1, 1]],
+      [[1], [1], [1], [1]],
+      [[1, 1], [1, 1]],
+      [[1, 1, 1], [1, 1, 1]],
+      [[1, 0], [1, 0], [1, 1]],
+      [[0, 1], [0, 1], [1, 1]],
+      [[1, 1, 0], [0, 1, 1]],
+      [[0, 1, 1], [1, 1, 0]],
+      [[1, 1, 1], [0, 1, 0]],
+      [[1, 1], [1, 0]],
+      [[1, 1], [0, 1]]
+    ];
+
+    const boardBox = document.getElementById("boardBox");
+    const lobbyIslandText = document.getElementById("lobbyIslandText");
+    const goldBalanceEl = document.getElementById("goldBalance");
+    const totalScoreEl = document.getElementById("totalScore");
+    const playerBadge = document.getElementById("playerBadge");
+    const stageBadge = document.getElementById("stageBadge");
+    const mainScoreEl = document.getElementById("mainScore");
+    const progressFill = document.getElementById("progressFill");
+    const stageGoalText = document.getElementById("stageGoalText");
+    const refreshBtn = document.getElementById("refreshBtn");
+    const refreshCountEl = document.getElementById("refreshCount");
+    const holdSlot = document.getElementById("holdSlot");
+    const slots = Array.from(document.querySelectorAll(".slot"));
+    const dragLayer = document.getElementById("dragLayer");
+    const dragGrid = document.getElementById("dragGrid");
+    const levelJumpBtn = document.getElementById("levelJumpBtn");
+
+    const introSplash = document.getElementById("introSplash");
+    const introGrowText = document.getElementById("introGrowText");
+
+    const openShopBtn = document.getElementById("openShopBtn");
+    const blockShopOverlay = document.getElementById("blockShopOverlay");
+    const shopGoldText = document.getElementById("shopGoldText");
+    const currentCustomNameText = document.getElementById("currentCustomNameText");
+    const customBlockNameInput = document.getElementById("customBlockNameInput");
+    const requestBuyNameBtn = document.getElementById("requestBuyNameBtn");
+    const confirmPurchaseBox = document.getElementById("confirmPurchaseBox");
+    const confirmPurchaseText = document.getElementById("confirmPurchaseText");
+    const confirmBuyYesBtn = document.getElementById("confirmBuyYesBtn");
+    const confirmBuyNoBtn = document.getElementById("confirmBuyNoBtn");
+    const shopError = document.getElementById("shopError");
+    const shopSuccess = document.getElementById("shopSuccess");
+    const closeShopBtn = document.getElementById("closeShopBtn");
+
+    const adminOverlay = document.getElementById("adminOverlay");
+    const adminTargetUser = document.getElementById("adminTargetUser");
+    const adminGoldAmount = document.getElementById("adminGoldAmount");
+    const adminCreditBtn = document.getElementById("adminCreditBtn");
+    const adminFeedback = document.getElementById("adminFeedback");
+    const adminErr = document.getElementById("adminErr");
+    const closeAdminBtn = document.getElementById("closeAdminBtn");
+
+    const authOverlay = document.getElementById("authOverlay");
+    const choiceView = document.getElementById("choiceView");
+    const registerView = document.getElementById("registerView");
+    const loginView = document.getElementById("loginView");
+    const openRegisterBtn = document.getElementById("openRegisterBtn");
+    const openLoginBtn = document.getElementById("openLoginBtn");
+    const backFromRegBtn = document.getElementById("backFromRegBtn");
+    const backFromLoginBtn = document.getElementById("backFromLoginBtn");
+
+    const regUsername = document.getElementById("regUsername");
+    const regPassword = document.getElementById("regPassword");
+    const regPasswordRepeat = document.getElementById("regPasswordRepeat");
+    const submitRegisterBtn = document.getElementById("submitRegisterBtn");
+    const regError = document.getElementById("regError");
+
+    const loginUsername = document.getElementById("loginUsername");
+    const loginPassword = document.getElementById("loginPassword");
+    const submitLoginBtn = document.getElementById("submitLoginBtn");
+    const notFoundBox = document.getElementById("notFoundBox");
+    const goCreateFromNotFoundBtn = document.getElementById("goCreateFromNotFoundBtn");
+    const loginError = document.getElementById("loginError");
+
+    const islandTransition = document.getElementById("islandTransition");
+    const transTitle = document.getElementById("transTitle");
+    const transSub = document.getElementById("transSub");
+    const fromIslandIcon = document.getElementById("fromIslandIcon");
+    const fromIslandName = document.getElementById("fromIslandName");
+    const fromIslandNum = document.getElementById("fromIslandNum");
+    const toIslandIcon = document.getElementById("toIslandIcon");
+    const toIslandName = document.getElementById("toIslandName");
+    const toIslandNum = document.getElementById("toIslandNum");
+    const voyagerIcon = document.getElementById("voyagerIcon");
+    const transContinueBtn = document.getElementById("transContinueBtn");
+
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalText = document.getElementById("modalText");
+    const modalBtn = document.getElementById("modalBtn");
+    const modalSecondaryBtn = document.getElementById("modalSecondaryBtn");
+
+    let audioCtx = null;
+    let cells = [];
+    let grid = [];
+    let pieces = [null, null, null];
+    let heldPiece = null;
+    let activeUsername = OWNER_USERNAME;
+    let stage = 1;
+    let matchProgress = 0;
+    let totalScore = 0;
+    let goldCoins = 0;
+    let customBlockName = "";
+    let pendingNameCandidate = "";
+    let refreshesLeft = 3;
+
+    let dragState = null;
+    let pointerX = 0;
+    let pointerY = 0;
+    let rafPending = false;
+    let transitionTimer = null;
+
+    function isOwnerAccount(name) {
+      return (name || "").trim() === OWNER_USERNAME;
+    }
+
+    function getStageGoldReward(st) {
+      return Math.min(1000, 100 + (st - 1) * 5);
+    }
+
+    function isStage10Onward(st) {
+      return st >= STAGE_10_ONWARD && st <= MAX_STAGE;
+    }
+
+    function pickProduceIcon(r, c, color) {
+      const hash = (r * 7 + c * 13 + color.charCodeAt(color.length - 1)) % PRODUCE_ICONS.length;
+      return PRODUCE_ICONS[hash];
+    }
+
+    function pickBlockNameOnGrid(r, c) {
+      if (!isStage10Onward(stage)) return "";
+      const pool = ["احــمـــد", "ابـــو مـــحــــد"];
+      if (customBlockName) pool.push(customBlockName);
+      if ((r + c) % 3 === 0) {
+        return pool[(r * 3 + c) % pool.length];
+      }
+      return "";
+    }
+
+    function ensureAudioContext() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        return audioCtx;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    function playLineClearSound(linesCleared) {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+
+      try {
+        const now = ctx.currentTime;
+        const boost = Math.min(linesCleared - 1, 4) * 90;
+        const notes = [440 + boost, 587.33 + boost, 783.99 + boost];
+
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          const startAt = now + idx * 0.065;
+          const dur = 0.22;
+
+          osc.frequency.setValueAtTime(freq, startAt);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.18, startAt + dur);
+
+          gain.gain.setValueAtTime(0.001, startAt);
+          gain.gain.linearRampToValueAtTime(0.22, startAt + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, startAt + dur);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(startAt);
+          osc.stop(startAt + dur + 0.02);
+        });
+      } catch (_) {}
+    }
+
+    function getIslandInfo(st) {
+      const idx = (st - 1) % ISLANDS.length;
+      const islandNumber = Math.floor((st - 1) / ISLANDS.length) + 1;
+      return {
+        ...ISLANDS[idx],
+        label: `${ISLANDS[idx].name} #${islandNumber}`
+      };
+    }
+
+    function getStageGoal(st) {
+      return 1000 + (st - 1) * 450;
+    }
+
+    function getBoardCellPx() {
+      const rect = boardBox.getBoundingClientRect();
+      return Math.max(24, Math.floor((rect.width - 10) / SIZE));
+    }
+
+    function readCookieState() {
+      try {
+        const parts = document.cookie.split(";");
+        for (const p of parts) {
+          const trimmed = p.trim();
+          if (trimmed.startsWith(COOKIE_KEY + "=")) {
+            const val = decodeURIComponent(trimmed.slice(COOKIE_KEY.length + 1));
+            return JSON.parse(val);
+          }
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function writeCookieState(payload) {
+      try {
+        const encoded = encodeURIComponent(JSON.stringify(payload));
+        if (encoded.length < 3600) {
+          document.cookie = `${COOKIE_KEY}=${encoded}; max-age=31536000; path=/; SameSite=Lax`;
+        }
+      } catch (_) {}
+    }
+
+    function readAccountsMap() {
+      let map = {};
+      for (const key of ACCOUNTS_KEYS) {
+        try {
+          const raw = localStorage.getItem(key);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === "object") {
+              map = { ...parsed, ...map };
+            }
+          }
+        } catch (_) {}
+      }
+
+      if (typeof window.name === "string" && window.name.includes("AHMED_BLOCK_CLOUD_")) {
+        try {
+          const idx = window.name.indexOf("{");
+          if (idx !== -1) {
+            const decoded = JSON.parse(decodeURIComponent(window.name.slice(idx)));
+            if (decoded && decoded.accounts && typeof decoded.accounts === "object") {
+              map = { ...decoded.accounts, ...map };
+            }
+          }
+        } catch (_) {}
+      }
+
+      const cookieData = readCookieState();
+      if (cookieData && cookieData.accounts && typeof cookieData.accounts === "object") {
+        for (const [uname, cAcc] of Object.entries(cookieData.accounts)) {
+          const existing = map[uname];
+          if (!existing || (Number(cAcc.updatedAt) || 0) >= (Number(existing.updatedAt) || 0)) {
+            map[uname] = { ...(existing || {}), ...cAcc };
+          }
+        }
+      }
+
+      return map;
+    }
+
+    function writeAccountsMap(map) {
+      const currentActive = activeUsername || OWNER_USERNAME;
+      const jsonStr = JSON.stringify(map);
+
+      for (const key of ACCOUNTS_KEYS) {
+        try {
+          localStorage.setItem(key, jsonStr);
+        } catch (_) {}
+      }
+      for (const key of ACTIVE_USER_KEYS) {
+        try {
+          localStorage.setItem(key, currentActive);
+        } catch (_) {}
+      }
+
+      try {
+        window.name = BACKUP_PREFIX + encodeURIComponent(JSON.stringify({
+          activeUser: currentActive,
+          accounts: map
+        }));
+      } catch (_) {}
+
+      const compactAccounts = {};
+      for (const [uname, acc] of Object.entries(map)) {
+        compactAccounts[uname] = {
+          username: acc.username,
+          password: acc.password || "",
+          stage: acc.stage || 1,
+          matchProgress: acc.matchProgress || 0,
+          totalScore: acc.totalScore || 0,
+          goldCoins: acc.goldCoins || 0,
+          customBlockName: acc.customBlockName || "",
+          refreshesLeft: acc.refreshesLeft ?? 3,
+          updatedAt: acc.updatedAt || Date.now()
+        };
+      }
+      writeCookieState({ activeUser: currentActive, accounts: compactAccounts });
+    }
+
+    function persistCurrentAccountProgress() {
+      const uname = activeUsername || OWNER_USERNAME;
+      const map = readAccountsMap();
+      const existing = map[uname] || {};
+      map[uname] = {
+        username: uname,
+        password: existing.password || "",
+        stage,
+        matchProgress,
+        totalScore,
+        goldCoins,
+        customBlockName,
+        refreshesLeft,
+        grid,
+        pieces,
+        heldPiece,
+        updatedAt: Date.now()
+      };
+      writeAccountsMap(map);
+    }
+
+    function applyAccountState(acc) {
+      activeUsername = acc.username || OWNER_USERNAME;
+      stage = Math.max(1, Math.min(MAX_STAGE, Number(acc.stage) || 1));
+      matchProgress = Math.max(0, Number(acc.matchProgress) || 0);
+      totalScore = Math.max(0, Number(acc.totalScore) || 0);
+      goldCoins = Math.max(0, Number(acc.goldCoins) || 0);
+      customBlockName = typeof acc.customBlockName === "string" ? acc.customBlockName : "";
+      refreshesLeft = Math.max(0, Number(acc.refreshesLeft ?? 3));
+      grid = (Array.isArray(acc.grid) && acc.grid.length === SIZE) ? acc.grid : createEmptyGrid();
+      pieces = (Array.isArray(acc.pieces) && acc.pieces.length === 3 && acc.pieces.every(Boolean))
+        ? acc.pieces
+        : [randomPiece(), randomPiece(), randomPiece()];
+      heldPiece = acc.heldPiece || null;
+      updateHUD();
+      renderGrid();
+      renderTray();
+      persistCurrentAccountProgress();
+    }
+
+    function syncShopView() {
+      shopGoldText.textContent = String(goldCoins);
+      currentCustomNameText.textContent = customBlockName || "لا يوجد";
+    }
+
+    openShopBtn.addEventListener("click", () => {
+      ensureAudioContext();
+      shopError.style.display = "none";
+      shopSuccess.style.display = "none";
+      confirmPurchaseBox.style.display = "none";
+      pendingNameCandidate = "";
+      customBlockNameInput.value = "";
+      syncShopView();
+      blockShopOverlay.classList.add("active");
+    });
+
+    closeShopBtn.addEventListener("click", () => {
+      blockShopOverlay.classList.remove("active");
+    });
+
+    requestBuyNameBtn.addEventListener("click", () => {
+      shopError.style.display = "none";
+      shopSuccess.style.display = "none";
+      const val = customBlockNameInput.value.trim();
+      if (!val) {
+        shopError.textContent = "اكتب الاسم المخصص أولاً (مثال: حسين).";
+        shopError.style.display = "block";
+        return;
+      }
+      if (goldCoins < CUSTOM_BLOCK_NAME_PRICE) {
+        shopError.textContent = `رصيد الجولد غير كافٍ. سعر الاسم المخصص على البلوك هو ${CUSTOM_BLOCK_NAME_PRICE.toLocaleString()} جولد.`;
+        shopError.style.display = "block";
+        return;
+      }
+      pendingNameCandidate = val;
+      confirmPurchaseText.textContent = `هل أنت متأكد من شراء ووضع الاسم "${val}" على البلوك مقابل ${CUSTOM_BLOCK_NAME_PRICE.toLocaleString()} جولد؟`;
+      confirmPurchaseBox.style.display = "block";
+    });
+
+    confirmBuyNoBtn.addEventListener("click", () => {
+      pendingNameCandidate = "";
+      confirmPurchaseBox.style.display = "none";
+    });
+
+    confirmBuyYesBtn.addEventListener("click", () => {
+      if (!pendingNameCandidate) return;
+      if (goldCoins < CUSTOM_BLOCK_NAME_PRICE) {
+        confirmPurchaseBox.style.display = "none";
+        shopError.textContent = `رصيد الجولد غير كافٍ (${CUSTOM_BLOCK_NAME_PRICE.toLocaleString()} جولد).`;
+        shopError.style.display = "block";
+        return;
+      }
+      goldCoins -= CUSTOM_BLOCK_NAME_PRICE;
+      customBlockName = pendingNameCandidate;
+      pendingNameCandidate = "";
+      confirmPurchaseBox.style.display = "none";
+      customBlockNameInput.value = "";
+      updateHUD();
+      renderGrid();
+      persistCurrentAccountProgress();
+      syncShopView();
+      shopSuccess.textContent = `تم تأكيد الشراء وتفعيل الاسم "${customBlockName}" على البلوك بنجاح.`;
+      shopSuccess.style.display = "block";
+    });
+
+    function openOwnerGoldPanel() {
+      if (!isOwnerAccount(activeUsername)) return;
+      adminErr.style.display = "none";
+      adminFeedback.style.display = "none";
+      adminTargetUser.value = activeUsername || OWNER_USERNAME;
+      adminGoldAmount.value = "";
+      adminOverlay.classList.add("active");
+    }
+
+    closeAdminBtn.addEventListener("click", () => {
+      adminOverlay.classList.remove("active");
+    });
+
+    adminCreditBtn.addEventListener("click", () => {
+      adminErr.style.display = "none";
+      adminFeedback.style.display = "none";
+      const target = adminTargetUser.value.trim();
+      const amount = parseInt(adminGoldAmount.value, 10);
+
+      if (!target || !Number.isFinite(amount) || amount <= 0) {
+        adminErr.textContent = "أدخل اسم الحساب وكمية جولد صحيحة أكبر من 0.";
+        adminErr.style.display = "block";
+        return;
+      }
+
+      const map = readAccountsMap();
+      if (!map[target]) {
+        map[target] = {
+          username: target,
+          password: "",
+          stage: 1,
+          matchProgress: 0,
+          totalScore: 0,
+          goldCoins: 0,
+          customBlockName: "",
+          refreshesLeft: 3,
+          grid: createEmptyGrid(),
+          pieces: [randomPiece(), randomPiece(), randomPiece()],
+          heldPiece: null,
+          updatedAt: Date.now()
+        };
+      }
+
+      map[target].goldCoins = Math.max(0, Number(map[target].goldCoins) || 0) + amount;
+      map[target].updatedAt = Date.now();
+      writeAccountsMap(map);
+
+      if (target === activeUsername) {
+        goldCoins = map[target].goldCoins;
+        updateHUD();
+      }
+
+      adminFeedback.textContent = `تم شحن +${amount.toLocaleString()} جولد إلى "${target}" (الرصيد الجديد: ${map[target].goldCoins.toLocaleString()}).`;
+      adminFeedback.style.display = "block";
+    });
+
+    function showAuthView(viewName, prefillUser = "") {
+      authOverlay.classList.add("active");
+      choiceView.style.display = "none";
+      registerView.style.display = "none";
+      loginView.style.display = "none";
+      regError.style.display = "none";
+      loginError.style.display = "none";
+      notFoundBox.style.display = "none";
+
+      if (viewName === "choice") {
+        choiceView.style.display = "flex";
+      } else if (viewName === "register") {
+        registerView.style.display = "flex";
+        if (prefillUser) regUsername.value = prefillUser;
+        setTimeout(() => regUsername.focus(), 80);
+      } else if (viewName === "login") {
+        loginView.style.display = "flex";
+        if (prefillUser) loginUsername.value = prefillUser;
+        setTimeout(() => loginUsername.focus(), 80);
+      }
+    }
+
+    openRegisterBtn.addEventListener("click", () => { ensureAudioContext(); showAuthView("register"); });
+    openLoginBtn.addEventListener("click", () => { ensureAudioContext(); showAuthView("login"); });
+    backFromRegBtn.addEventListener("click", () => showAuthView("choice"));
+    backFromLoginBtn.addEventListener("click", () => showAuthView("choice"));
+
+    goCreateFromNotFoundBtn.addEventListener("click", () => {
+      const typedName = loginUsername.value.trim();
+      showAuthView("register", typedName);
+    });
+
+    submitRegisterBtn.addEventListener("click", () => {
+      const u = regUsername.value.trim();
+      const p1 = regPassword.value;
+      const p2 = regPasswordRepeat.value;
+
+      regError.style.display = "none";
+      if (!u) {
+        regError.textContent = "يرجى إدخال اسم المستخدم أولاً.";
+        regError.style.display = "block";
+        return;
+      }
+      if (!p1 || p1.length < 3) {
+        regError.textContent = "يرجى إدخال كلمة مرور لا تقل عن 3 أحرف.";
+        regError.style.display = "block";
+        return;
+      }
+      if (p1 !== p2) {
+        regError.textContent = "كلمة المرور وتكرار كلمة المرور غير متطابقين.";
+        regError.style.display = "block";
+        return;
+      }
+
+      const map = readAccountsMap();
+      if (map[u]) {
+        regError.textContent = "هذا الحساب مسجل مسبقاً، اختر اسماً آخر أو سجّل الدخول.";
+        regError.style.display = "block";
+        return;
+      }
+
+      const newAcc = {
+        username: u,
+        password: p1,
+        stage: 1,
+        matchProgress: 0,
+        totalScore: 0,
+        goldCoins: 0,
+        customBlockName: "",
+        refreshesLeft: 3,
+        grid: createEmptyGrid(),
+        pieces: [randomPiece(), randomPiece(), randomPiece()],
+        heldPiece: null,
+        updatedAt: Date.now()
+      };
+      map[u] = newAcc;
+      activeUsername = u;
+      writeAccountsMap(map);
+      applyAccountState(newAcc);
+      authOverlay.classList.remove("active");
+    });
+
+    submitLoginBtn.addEventListener("click", () => {
+      const u = loginUsername.value.trim();
+      const p = loginPassword.value;
+
+      loginError.style.display = "none";
+      notFoundBox.style.display = "none";
+
+      if (!u) {
+        loginError.textContent = "يرجى إدخال اسم المستخدم.";
+        loginError.style.display = "block";
+        return;
+      }
+
+      const map = readAccountsMap();
+      const acc = map[u];
+      if (!acc) {
+        if (isOwnerAccount(u)) {
+          const ownerAcc = {
+            username: OWNER_USERNAME,
+            password: p || "",
+            stage,
+            matchProgress,
+            totalScore,
+            goldCoins,
+            customBlockName,
+            refreshesLeft,
+            grid,
+            pieces,
+            heldPiece,
+            updatedAt: Date.now()
+          };
+          map[OWNER_USERNAME] = ownerAcc;
+          activeUsername = OWNER_USERNAME;
+          writeAccountsMap(map);
+          applyAccountState(ownerAcc);
+          authOverlay.classList.remove("active");
+          return;
+        }
+        notFoundBox.style.display = "block";
+        return;
+      }
+
+      if (acc.password && acc.password !== p && !isOwnerAccount(u)) {
+        loginError.textContent = "كلمة المرور غير صحيحة.";
+        loginError.style.display = "block";
+        return;
+      }
+
+      activeUsername = u;
+      applyAccountState(acc);
+      authOverlay.classList.remove("active");
+    });
+
+    function buildBoardDOMOnce() {
+      boardBox.innerHTML = "";
+      cells = [];
+      for (let r = 0; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+          const el = document.createElement("div");
+          el.className = "cell";
+          boardBox.appendChild(el);
+          cells.push(el);
+        }
+      }
+    }
+
+    function createEmptyGrid() {
+      return Array.from({ length: SIZE }, () => Array(SIZE).fill(null));
+    }
+
+    function randomPiece() {
+      const maxIdx = stage > 120 ? SHAPES.length : stage > 35 ? SHAPES.length - 2 : SHAPES.length - 4;
+      const mat = SHAPES[Math.floor(Math.random() * maxIdx)];
+      const color = PALETTE[Math.floor(Math.random() * PALETTE.length)];
+      return {
+        color,
+        matrix: mat.map((row) => row.slice())
+      };
+    }
+
+    function refillTray() {
+      pieces = [randomPiece(), randomPiece(), randomPiece()];
+      renderTray();
+      persistCurrentAccountProgress();
+    }
+
+    function canPlace(matrix, sr, sc) {
+      const rows = matrix.length;
+      const cols = matrix[0].length;
+      if (sr < 0 || sc < 0 || sr + rows > SIZE || sc + cols > SIZE) return false;
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          if (matrix[r][c] && grid[sr + r][sc + c] !== null) return false;
+        }
+      }
+      return true;
+    }
+
+    function ensureEndlessMoves() {
+      const candidates = [...pieces, heldPiece].filter(Boolean);
+      if (candidates.length === 0) return;
+
+      for (const p of candidates) {
+        for (let r = 0; r < SIZE; r++) {
+          for (let c = 0; c < SIZE; c++) {
+            if (canPlace(p.matrix, r, c)) return;
+          }
+        }
+      }
+
+      for (let r = SIZE - 2; r < SIZE; r++) {
+        for (let c = 0; c < SIZE; c++) {
+          grid[r][c] = null;
+        }
+      }
+      renderGrid();
+      persistCurrentAccountProgress();
+    }
+
+    function updateHUD() {
+      const goal = getStageGoal(stage);
+      const isl = getIslandInfo(stage);
+      lobbyIslandText.textContent = `${isl.icon} ${isl.label}`;
+      goldBalanceEl.textContent = String(goldCoins);
+      playerBadge.textContent = activeUsername || OWNER_USERNAME;
+      mainScoreEl.textContent = String(matchProgress);
+      totalScoreEl.textContent = String(totalScore);
+      stageBadge.textContent = `المرحلة ${stage} / ${MAX_STAGE}`;
+      stageGoalText.textContent = String(goal);
+      refreshCountEl.textContent = String(refreshesLeft);
+      const pct = Math.max(0, Math.min(100, (matchProgress / goal) * 100));
+      progressFill.style.width = `${pct}%`;
+    }
+
+    function decorateCellElement(el, color, r, c) {
+      el.innerHTML = "";
+      if (!isStage10Onward(stage)) return;
+
+      const label = pickBlockNameOnGrid(r, c);
+      if (label) {
+        const tag = document.createElement("span");
+        tag.className = "cellBlockName";
+        tag.textContent = label;
+        el.appendChild(tag);
+      } else {
+        const icon = document.createElement("span");
+        icon.className = "cellIcon";
+        icon.textContent = pickProduceIcon(r, c, color);
+        el.appendChild(icon);
+      }
+    }
+
+    function renderGrid(anchor = null, piece = null) {
+      const ghostCells = new Map();
+      if (anchor && piece) {
+        const valid = canPlace(piece.matrix, anchor.r, anchor.c);
+        for (let r = 0; r < piece.matrix.length; r++) {
+          for (let c = 0; c < piece.matrix[r].length; c++) {
+            if (!piece.matrix[r][c]) continue;
+            const gr = anchor.r + r;
+            const gc = anchor.c + c;
+            if (gr >= 0 && gr < SIZE && gc >= 0 && gc < SIZE) {
+              ghostCells.set(gr * SIZE + gc, valid ? "ghostValid" : "ghostInvalid");
+            }
+          }
+        }
+      }
+
+      for (let i = 0; i < cells.length; i++) {
+        const r = Math.floor(i / SIZE);
+        const c = i % SIZE;
+        const fillColor = grid[r][c];
+        const el = cells[i];
+
+        el.className = "cell";
+        el.innerHTML = "";
+
+        if (fillColor) {
+          el.classList.add("filled");
+          el.style.backgroundColor = fillColor;
+          decorateCellElement(el, fillColor, r, c);
+        } else {
+          el.style.backgroundColor = "#2f2f2f";
+        }
+
+        const gClass = ghostCells.get(i);
+        if (gClass) {
+          el.classList.add(gClass);
+          if (!fillColor) {
+            el.classList.add("filled");
+            el.style.backgroundColor = piece.color;
+            decorateCellElement(el, piece.color, r, c);
+          }
+        }
+      }
+    }
+
+    function buildMiniElement(piece, blockPx = 15, clsName = "miniBlock") {
+      const wrap = document.createElement("div");
+      wrap.className = "miniGrid";
+      const cols = piece.matrix[0].length;
+      wrap.style.gridTemplateColumns = `repeat(${cols}, ${blockPx}px)`;
+      for (let r = 0; r < piece.matrix.length; r++) {
+        for (let c = 0; c < cols; c++) {
+          const b = document.createElement("div");
+          b.style.width = `${blockPx}px`;
+          b.style.height = `${blockPx}px`;
+          if (piece.matrix[r][c]) {
+            b.className = clsName;
+            b.style.backgroundColor = piece.color;
+            if (isStage10Onward(stage)) {
+              const icon = document.createElement("span");
+              icon.className = "cellIcon";
+              icon.textContent = pickProduceIcon(r, c, piece.color);
+              b.appendChild(icon);
+            }
+          }
+          wrap.appendChild(b);
+        }
+      }
+      return wrap;
+    }
+
+    function renderTray() {
+      slots.forEach((slotEl, idx) => {
+        slotEl.innerHTML = "";
+        const p = pieces[idx];
+        if (!p) {
+          slotEl.classList.add("empty");
+          return;
+        }
+        slotEl.classList.remove("empty");
+        slotEl.appendChild(buildMiniElement(p, 15, "miniBlock"));
+      });
+
+      holdSlot.innerHTML = "";
+      if (heldPiece) {
+        holdSlot.appendChild(buildMiniElement(heldPiece, 12, "miniBlock"));
+      }
+    }
+
+    function showDragPiece(piece) {
+      const px = getBoardCellPx();
+      dragGrid.innerHTML = "";
+      const rows = piece.matrix.length;
+      const cols = piece.matrix[0].length;
+      dragGrid.style.gridTemplateColumns = `repeat(${cols}, ${px}px)`;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const b = document.createElement("div");
+          b.style.width = `${px}px`;
+          b.style.height = `${px}px`;
+          if (piece.matrix[r][c]) {
+            b.className = "dragBlock";
+            b.style.backgroundColor = piece.color;
+            if (isStage10Onward(stage)) {
+              const icon = document.createElement("span");
+              icon.className = "cellIcon";
+              icon.textContent = pickProduceIcon(r, c, piece.color);
+              b.appendChild(icon);
+            }
+          }
+          dragGrid.appendChild(b);
+        }
+      }
+      dragLayer.style.display = "block";
+      return { rows, cols, px };
+    }
+
+    function computeAnchorFromPointer(x, y, dragObj) {
+      const boardRect = boardBox.getBoundingClientRect();
+      const cw = boardRect.width / SIZE;
+      const ch = boardRect.height / SIZE;
+
+      const totalW = dragObj.cols * dragObj.px + (dragObj.cols - 1) * 2;
+      const totalH = dragObj.rows * dragObj.px + (dragObj.rows - 1) * 2;
+
+      const gridLeft = x - totalW / 2;
+      const gridTop = y - totalH * 0.75;
+
+      const c = Math.round((gridLeft - boardRect.left) / cw);
+      const r = Math.round((gridTop - boardRect.top) / ch);
+
+      return { r, c };
+    }
+
+    function clearFullLines() {
+      const rowsToClear = [];
+      const colsToClear = [];
+
+      for (let r = 0; r < SIZE; r++) {
+        if (grid[r].every((v) => v !== null)) rowsToClear.push(r);
+      }
+      for (let c = 0; c < SIZE; c++) {
+        let full = true;
+        for (let r = 0; r < SIZE; r++) {
+          if (grid[r][c] === null) { full = false; break; }
+        }
+        if (full) colsToClear.push(c);
+      }
+
+      const cleared = rowsToClear.length + colsToClear.length;
+      if (cleared === 0) return 0;
+
+      for (const r of rowsToClear) {
+        for (let c = 0; c < SIZE; c++) grid[r][c] = null;
+      }
+      for (const c of colsToClear) {
+        for (let r = 0; r < SIZE; r++) grid[r][c] = null;
+      }
+
+      playLineClearSound(cleared);
+      return cleared * 250 * cleared;
+    }
+
+    function playIslandTransition(prevStage, nextStage, earnedGold) {
+      const fromIsl = getIslandInfo(prevStage);
+      const toIsl = getIslandInfo(nextStage);
+
+      fromIslandIcon.textContent = fromIsl.icon;
+      fromIslandName.textContent = fromIsl.label;
+      fromIslandNum.textContent = `مرحلة ${prevStage}`;
+
+      toIslandIcon.textContent = toIsl.icon;
+      toIslandName.textContent = toIsl.label;
+      toIslandNum.textContent = `مرحلة ${nextStage} / ${MAX_STAGE}`;
+
+      voyagerIcon.textContent = toIsl.vehicle;
+      transTitle.textContent = `انتقال من ${fromIsl.name} إلى ${toIsl.name}`;
+      transSub.textContent = `ربحت +${earnedGold} جولد • رصيدك: ${goldCoins} جولد\nالهدف التالي: ${getStageGoal(nextStage)}`;
+
+      voyagerIcon.style.animation = "none";
+      void voyagerIcon.offsetWidth;
+      voyagerIcon.style.animation = "sailToIsland 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards";
+
+      islandTransition.classList.remove("active");
+      void islandTransition.offsetWidth;
+      islandTransition.classList.add("active");
+
+      const finishTrans = () => {
+        clearTimeout(transitionTimer);
+        islandTransition.classList.remove("active");
+        startStage(nextStage);
+      };
+
+      transContinueBtn.onclick = finishTrans;
+      clearTimeout(transitionTimer);
+      transitionTimer = setTimeout(finishTrans, 2400);
+    }
+
+    function applyPlacement(piece, anchor, sourceType, slotIndex) {
+      if (!anchor || !canPlace(piece.matrix, anchor.r, anchor.c)) return false;
+
+      let blocks = 0;
+      for (let r = 0; r < piece.matrix.length; r++) {
+        for (let c = 0; c < piece.matrix[r].length; c++) {
+          if (piece.matrix[r][c]) {
+            grid[anchor.r + r][anchor.c + c] = piece.color;
+            blocks++;
+          }
+        }
+      }
+
+      if (sourceType === "tray") {
+        pieces[slotIndex] = null;
+      } else if (sourceType === "hold") {
+        heldPiece = null;
+      }
+
+      const matchBonus = clearFullLines();
+      if (matchBonus > 0) {
+        matchProgress += matchBonus;
+      }
+      totalScore += blocks * 10 + matchBonus;
+
+      if (pieces.every((p) => p === null)) {
+        refillTray();
+      } else {
+        renderTray();
+      }
+
+      renderGrid();
+      updateHUD();
+      persistCurrentAccountProgress();
+
+      const goal = getStageGoal(stage);
+      if (matchProgress >= goal) {
+        const completedStage = stage;
+        const earnedGold = getStageGoldReward(completedStage);
+        goldCoins += earnedGold;
+
+        if (stage < MAX_STAGE) {
+          stage += 1;
+          matchProgress = 0;
+          persistCurrentAccountProgress();
+          updateHUD();
+          playIslandTransition(completedStage, stage, earnedGold);
+        } else {
+          persistCurrentAccountProgress();
+          updateHUD();
+          openModal(
+            `ختمت جميع المراحل (${MAX_STAGE}) في AHMED BLOCK!`,
+            `ربحت +${earnedGold} جولد • رصيدك: ${goldCoins} جولد\nمجموع نقاطك الكلي: ${totalScore}`,
+            "لعب من المرحلة 1",
+            () => { stage = 1; totalScore = 0; matchProgress = 0; persistCurrentAccountProgress(); startStage(1); }
+          );
+        }
+        return true;
+      }
+
+      ensureEndlessMoves();
+      return true;
+    }
+
+    function processDragFrame() {
+      rafPending = false;
+      if (!dragState) return;
+      dragLayer.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0)`;
+      dragState.anchor = computeAnchorFromPointer(pointerX, pointerY, dragState.dragObj);
+      renderGrid(dragState.anchor, dragState.piece);
+    }
+
+    function startDragging(piece, sourceType, slotIndex, clientX, clientY) {
+      if (!piece) return;
+      ensureAudioContext();
+      pointerX = clientX;
+      pointerY = clientY;
+      const dragObj = showDragPiece(piece);
+      dragState = {
+        piece,
+        sourceType,
+        slotIndex,
+        dragObj,
+        anchor: null
+      };
+      processDragFrame();
+    }
+
+    function finishDragging(clientX, clientY) {
+      if (!dragState) return;
+      const current = dragState;
+      dragState = null;
+      dragLayer.style.display = "none";
+
+      if (typeof clientX === "number" && typeof clientY === "number" && clientX > 0 && clientY > 0) {
+        pointerX = clientX;
+        pointerY = clientY;
+      }
+      const finalAnchor = computeAnchorFromPointer(pointerX, pointerY, current.dragObj);
+      applyPlacement(current.piece, finalAnchor, current.sourceType, current.slotIndex);
+      renderGrid();
+    }
+
+    slots.forEach((slotEl, idx) => {
+      slotEl.addEventListener("pointerdown", (e) => {
+        if (!pieces[idx]) return;
+        e.preventDefault();
+        startDragging(pieces[idx], "tray", idx, e.clientX, e.clientY);
+      });
+    });
+
+    holdSlot.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      ensureAudioContext();
+      if (heldPiece) {
+        startDragging(heldPiece, "hold", -1, e.clientX, e.clientY);
+        return;
+      }
+      const firstIdx = pieces.findIndex((p) => p !== null);
+      if (firstIdx !== -1) {
+        heldPiece = pieces[firstIdx];
+        pieces[firstIdx] = null;
+        if (pieces.every((p) => p === null)) {
+          refillTray();
+        } else {
+          renderTray();
+          persistCurrentAccountProgress();
+        }
+      }
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragState) return;
+      e.preventDefault();
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(processDragFrame);
+      }
+    }, { passive: false });
+
+    window.addEventListener("pointerup", (e) => {
+      finishDragging(e.clientX, e.clientY);
+    });
+
+    window.addEventListener("pointercancel", (e) => {
+      finishDragging(e.clientX, e.clientY);
+    });
+
+    window.addEventListener("visibilitychange", () => {
+      if (document.hidden) persistCurrentAccountProgress();
+    });
+
+    window.addEventListener("pagehide", () => {
+      persistCurrentAccountProgress();
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      ensureAudioContext();
+      if (refreshesLeft <= 0) return;
+      refreshesLeft -= 1;
+      refillTray();
+      updateHUD();
+      persistCurrentAccountProgress();
+    });
+
+    levelJumpBtn.addEventListener("click", () => {
+      ensureAudioContext();
+      const isl = getIslandInfo(stage);
+      const isOwner = isOwnerAccount(activeUsername);
+      openModal(
+        `الحساب والمرحلة (${stage} / ${MAX_STAGE})`,
+        `الجزيرة الحالية: ${isl.icon} ${isl.label}\nرصيد الجولد: 🪙 ${goldCoins}\nاسم البلوك المخصص: ${customBlockName || "لا يوجد"}\nاسم المستخدم: ${activeUsername}`,
+        isOwner ? "شحن الجولد (احمد)" : "الانتقال لمرحلة",
+        () => {
+          if (isOwner) {
+            openOwnerGoldPanel();
+          } else {
+            const input = prompt(`أدخل رقم المرحلة (1 - ${MAX_STAGE}):`, String(stage));
+            if (!input) return;
+            const num = parseInt(input, 10);
+            if (num >= 1 && num <= MAX_STAGE) {
+              stage = num;
+              matchProgress = 0;
+              persistCurrentAccountProgress();
+              startStage(stage);
+            }
+          }
+        },
+        true,
+        () => {
+          if (isOwner) {
+            const input = prompt(`أدخل رقم المرحلة (1 - ${MAX_STAGE}):`, String(stage));
+            if (!input) return;
+            const num = parseInt(input, 10);
+            if (num >= 1 && num <= MAX_STAGE) {
+              stage = num;
+              matchProgress = 0;
+              persistCurrentAccountProgress();
+              startStage(stage);
+            }
+          } else {
+            showAuthView("choice");
+          }
+        }
+      );
+    });
+
+    function openModal(title, text, btnLabel, action, showSecondary = false, secondaryAction = null) {
+      modalTitle.textContent = title;
+      modalText.textContent = text;
+      modalBtn.textContent = btnLabel;
+      modalBtn.onclick = () => {
+        modal.style.display = "none";
+        action();
+      };
+      if (showSecondary && secondaryAction) {
+        modalSecondaryBtn.style.display = "block";
+        modalSecondaryBtn.textContent = isOwnerAccount(activeUsername) ? "الانتقال لمرحلة" : "تبديل الحساب / خروج";
+        modalSecondaryBtn.onclick = () => {
+          modal.style.display = "none";
+          secondaryAction();
+        };
+      } else {
+        modalSecondaryBtn.style.display = "none";
+      }
+      modal.style.display = "flex";
+    }
+
+    function startStage(st) {
+      stage = Math.max(1, Math.min(MAX_STAGE, st));
+      matchProgress = 0;
+      refreshesLeft = 3;
+      heldPiece = null;
+      grid = createEmptyGrid();
+      modal.style.display = "none";
+      updateHUD();
+      renderGrid();
+      refillTray();
+      persistCurrentAccountProgress();
+    }
+
+    function runSplash10Seconds(onComplete) {
+      const durationMs = 10000;
+      const startTime = performance.now();
+      introSplash.classList.remove("hiddenSplash");
+      introGrowText.textContent = "مرحباً بك في احـــمـــد بـلـوك";
+      introGrowText.style.opacity = "1";
+      introGrowText.style.transform = "scale(0.85)";
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(1, elapsed / durationMs);
+        const scale = 0.85 + t * 0.65;
+        const opacity = t > 0.88 ? Math.max(0, (1 - t) / 0.12) : 1;
+
+        introGrowText.style.transform = `scale(${scale.toFixed(3)})`;
+        introGrowText.style.opacity = opacity.toFixed(3);
+
+        if (t < 1) {
+          requestAnimationFrame(step);
+        } else {
+          introSplash.classList.add("hiddenSplash");
+          onComplete();
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function initGame() {
+      grid = createEmptyGrid();
+      pieces = [randomPiece(), randomPiece(), randomPiece()];
+      buildBoardDOMOnce();
+
+      const map = readAccountsMap();
+      let savedActive = "";
+      for (const key of ACTIVE_USER_KEYS) {
+        try {
+          const v = localStorage.getItem(key);
+          if (v) { savedActive = v; break; }
+        } catch (_) {}
+      }
+      if (!savedActive) {
+        const cookieData = readCookieState();
+        if (cookieData && cookieData.activeUser) savedActive = cookieData.activeUser;
+      }
+
+      const targetUser = (savedActive && map[savedActive])
+        ? savedActive
+        : (map[OWNER_USERNAME] ? OWNER_USERNAME : OWNER_USERNAME);
+
+      if (map[targetUser]) {
+        applyAccountState(map[targetUser]);
+      } else {
+        activeUsername = OWNER_USERNAME;
+        updateHUD();
+        renderGrid();
+        renderTray();
+        persistCurrentAccountProgress();
+      }
+
+      authOverlay.classList.remove("active");
+
+      runSplash10Seconds(() => {
+        authOverlay.classList.remove("active");
+      });
+    }
+
+    initGame();
+  </script>
+</body>
+</html>

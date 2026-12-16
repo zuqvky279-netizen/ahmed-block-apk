@@ -1,0 +1,14 @@
+{
+  "name": "ahmed-block",
+  "version": "1.0.0",
+  "description": "AHMED BLOCK Game",
+  "private": true,
+  "scripts": {
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npx cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}
